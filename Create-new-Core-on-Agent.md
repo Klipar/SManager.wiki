@@ -25,3 +25,17 @@ Response:
     "code" : 200
 }
 ```
+
+or if pair `IP, port` already exist in table than:
+``` json
+{
+    "type" : "response",
+    "id" : 1,
+    "status" : "error",
+    "data" : {
+        "message" :"Core with this IP and port already exists."
+    },
+    "code" : 409
+}
+
+```
