@@ -10,7 +10,7 @@ A messaging standard is used for communication:
 }
 ```
 and response
-``` json{
+``` json
 {
   "type": "response",
   "status": "ok",
