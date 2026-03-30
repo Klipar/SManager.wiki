@@ -4,11 +4,12 @@ The first message after establishing a connection should be an authentication re
 It is executed only once per raised socket.
 ``` json
 {
-    "request" : "authenticate",
-    "data" : {
-        "token" : "TOKEN"
-    },
-    "id" : 1
+  "type": "request",
+  "action": "authenticate",
+  "id": 1,
+  "data": {
+    "token" : "TOKEN"
+  }
 }
 ```
 
