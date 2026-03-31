@@ -7,8 +7,7 @@ Request for updating core:
   "data": {
 	"id":1,
 	"ip":"99.99.99.99",
-	"name":"new name",
-	"port":33
+	"name":"new name"
   }
 }
 ```
@@ -22,8 +21,7 @@ Success response
         "cores":{
             "id":1,
             "ip":"99.99.99.99",
-            "name":"new name",
-            "port":33
+            "name":"new name"
         },
         "message":"Successfully updated core."
     },
