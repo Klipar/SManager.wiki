@@ -21,5 +21,5 @@ and response
 }
 ```
 Explanation:
- - `id` of requedt
+ - `id` of request
  - `status` can be `ok` or `error`.
