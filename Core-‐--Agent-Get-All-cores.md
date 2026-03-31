@@ -20,14 +20,12 @@ in success:
             {
                 "id":1,
                 "ip":"3.3.3.3",
-                "name":"name 1",
-                "port":3
+                "name":"name 1"
             },
             {
                 "id":2,
                 "ip":"1.2.3.4",
-                "name":"name 2",
-                "port":999
+                "name":"name 2"
             }
         ],
         "message":"Successfully extracted cores on this agent."
