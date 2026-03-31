@@ -7,7 +7,6 @@ Request:
   "id": 1,
   "data": {
     "ip" : "1.2.3.4",
-    "port" : 123,
     "name" : "my core"
   }
 }
