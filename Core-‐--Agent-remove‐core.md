@@ -1,4 +1,5 @@
 Request `remove-core`:
+``` Json
 {
     "type": "request",
     "action": "remove-core",
@@ -7,6 +8,7 @@ Request `remove-core`:
         "id":2
     }
 }
+```
 Success response:
 ``` Json
 {
