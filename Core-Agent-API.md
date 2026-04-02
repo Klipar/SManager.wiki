@@ -7,7 +7,7 @@ This page consider communication between Core and Agent initialized by Core.
 + [remove-core request](https://github.com/Klipar/SManager/wiki/Core-%E2%80%90--Agent-remove%E2%80%90core)
 
 ## Task CRUD
-+ [new-task request](https://github.com/Klipar/SManager/wiki/Agent-%E2%80%90--core-new%E2%80%90task)
-+ [get-all-tasks request](https://github.com/Klipar/SManager/wiki/Agent-%E2%80%90--Core-get%E2%80%90all%E2%80%90tasks)
-+ [update-task request](https://github.com/Klipar/SManager/wiki/Agent-%E2%80%90--Core-update%E2%80%90task)
++ [new-task request](https://github.com/Klipar/SManager/wiki/Core-%E2%80%90-Agent-new%E2%80%90task)
++ [get-all-tasks request](https://github.com/Klipar/SManager/wiki/Core-%E2%80%90-Agent-get%E2%80%90all%E2%80%90tasks)
++ [update-task request](https://github.com/Klipar/SManager/wiki/Core-%E2%80%90-Agent-update%E2%80%90task)
 + [remove-task request](https://github.com/Klipar/SManager/wiki/Core-%E2%80%90--Agent-remove%E2%80%90task)
