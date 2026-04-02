@@ -1,8 +1,10 @@
-## Create Core Request
-
-This handler creates a new core entry in the system and generates an authentication token for it.
+This handler is responsible for creating new cores in the system. It validates input, hashes the client certificate, and inserts a record into the database.
 
 ---
+
+## New Core Request
+
+This request allows adding a new core with a unique IP and client identifier.
 
 ### Request format
 
@@ -12,8 +14,9 @@ This handler creates a new core entry in the system and generates an authenticat
     "action": "new-core",
     "id": 1,
     "data": {
-        "ip": "127.0.0.1",
-        "name": "core-name"
+        "ip": "IP_ADDRESS",
+        "name": "CORE_NAME",
+        "client_cn": "CLIENT_COMMON_NAME"
     }
 }
 ```
@@ -23,27 +26,24 @@ This handler creates a new core entry in the system and generates an authenticat
 * `type`: must be `"request"`
 * `action`: must be `"new-core"`
 * `id`: request identifier
-* `data.ip`: **string**, required
+* `data`:
 
-  * IP address (can include port depending on implementation, must be unique)
-* `data.name`: **string**, required
-
-  * Human-readable core name
+  * `ip`: **string**, required — IP address of the core
+  * `name`: **string**, required — human-readable core name
+  * `client_cn`: **string**, required — client certificate common name (used to generate `client_hash`)
 
 ---
 
 ## Behavior
 
-* The handler:
+* Validates that `data` exists and is correctly formatted
+* Converts `client_cn` to a hash using `get_hash()`
+* Inserts a new record into the `cores` table with:
 
-  * Validates that `data` exists
-  * Deserializes input into `CreateCoreDto`
-  * Generates:
-
-    * `token` (returned to client)
-    * `token_hash` (stored in database)
-  * Inserts a new record into the `cores` table
-* The `token` is **only returned once** and is not stored in plain form
+  * `ip`
+  * `name`
+  * `client_hash`
+* Returns success or error depending on insertion result
 
 ---
 
@@ -55,10 +55,7 @@ This handler creates a new core entry in the system and generates an authenticat
     "id": 1,
     "status": "ok",
     "code": 200,
-    "message": "Created successfully!",
-    "data": {
-        "token": "GENERATED_TOKEN"
-    }
+    "message": "Created successfully!"
 }
 ```
 
@@ -78,7 +75,7 @@ This handler creates a new core entry in the system and generates an authenticat
 }
 ```
 
-### Invalid request body
+### Invalid request format
 
 ```json
 {
@@ -90,7 +87,7 @@ This handler creates a new core entry in the system and generates an authenticat
 }
 ```
 
-### Duplicate IP (unique constraint violation)
+### Duplicate IP/Port
 
 ```json
 {
@@ -102,7 +99,7 @@ This handler creates a new core entry in the system and generates an authenticat
 }
 ```
 
-### Internal server error
+### Internal server/database error
 
 ```json
 {
@@ -120,14 +117,13 @@ This handler creates a new core entry in the system and generates an authenticat
 
 Possible values for `status`:
 
-* `"ok"` — request completed successfully
-* `"error"` — request failed
+* `"ok"` — core successfully created
+* `"error"` — creation failed
 
 ---
 
 ## Notes
 
-* The `token` must be stored securely by the client — it is required for authentication.
-* The system stores only `token_hash`, not the raw token.
-* IP (and port, if included) must be unique across cores.
-* The `id` in the response always matches the request `id`.
+* IP addresses must be unique in the system (constraint `unique_ip_port`)
+* `client_cn` is hashed before storage for security
+* The `id` field in the response matches the request `id`
