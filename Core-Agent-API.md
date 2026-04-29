@@ -11,3 +11,6 @@ This page consider communication between Core and Agent initialized by Core.
 + [get-all-tasks request](https://github.com/Klipar/SManager/wiki/Core-%E2%80%90-Agent-get%E2%80%90all%E2%80%90tasks)
 + [update-task request](https://github.com/Klipar/SManager/wiki/Core-%E2%80%90-Agent-update%E2%80%90task)
 + [remove-task request](https://github.com/Klipar/SManager/wiki/Core-%E2%80%90--Agent-remove%E2%80%90task)
+
+## Run / Stop Task
++ [run-task request](https://github.com/Klipar/SManager/wiki/Core-%E2%80%90-Agent-run%E2%80%90task)
