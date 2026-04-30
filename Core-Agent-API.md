@@ -15,3 +15,6 @@ This page consider communication between Core and Agent initialized by Core.
 ## Run / Stop Task
 + [run-task request](https://github.com/Klipar/SManager/wiki/Core-%E2%80%90-Agent-run%E2%80%90task)
 + [stop-task request](https://github.com/Klipar/SManager/wiki/Core-%E2%80%90-Agent-stop%E2%80%90task)
+
+## Ping-Poing
++ [ping](https://github.com/Klipar/SManager/wiki/Agent-%E2%80%90-Core-Ping%E2%80%90Pong)
