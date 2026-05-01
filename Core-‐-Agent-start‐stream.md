@@ -47,7 +47,7 @@ Once subscribed, the client will receive messages containing:
 
 ---
 
-[[Stream Message Format](https://github.com/Klipar/SManager/wiki/Agent-%E2%80%90-Core-execution_stream)](https://github.com/Klipar/SManager/wiki/Agent-%E2%80%90-Core-execution_stream)
+[Stream Message Format](https://github.com/Klipar/SManager/wiki/Agent-%E2%80%90-Core-execution_stream)
 
 ---
 
