@@ -1,4 +1,4 @@
-This handler unsubscribes the client from the execution stream. After calling this, the client will no longer receive any task execution updates (`stdout`, `stderr`, exit codes).
+This handler unsubscribes the client from the execution stream. After calling this, the client will no longer receive any task execution updates.
 
 ---
 
@@ -29,20 +29,24 @@ This request removes the client from the `execution_stream`.
 
 * Requires an **authenticated connection**
 * Extracts `core_id` from the connection context
-* Removes the client from the stream registry
-* After successful execution, the client stops receiving any stream events
+* Removes the client from the group:
+
+  * `"execution_stream"`
+* If successful, the client stops receiving any stream events
+* If the client is not subscribed, an error is returned
 
 ---
 
 ## Stream Lifecycle
 
 * `start-stream` → subscribe to stream
-* receive execution events (`stdout`, `stderr`, exit code)
+* receive execution events (`stdout`, exit info)
 * `stop-stream` → unsubscribe from stream
 
 ---
 
 [Stream Message Format](https://github.com/Klipar/SManager/wiki/Agent-%E2%80%90-Core-execution_stream)
+
 
 ---
 
@@ -99,6 +103,6 @@ Possible values for `status`:
 
 ## Notes
 
-* Unsubscription is bound to `core_id`
+* Unsubscription is tied to the `core_id` of the authenticated client
 * Safe to call once; repeated calls return an error
 * This handler only affects stream subscription and does not stop running tasks
