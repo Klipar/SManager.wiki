@@ -18,3 +18,9 @@ This page consider communication between Core and Agent initialized by Core.
 
 ## Ping-Poing
 + [ping](https://github.com/Klipar/SManager/wiki/Agent-%E2%80%90-Core-Ping%E2%80%90Pong)
+
+## Start / Stop stream
++ [execution_stream details](https://github.com/Klipar/SManager/wiki/Agent-%E2%80%90-Core-execution_stream)
+
++ [Core ‐ Agent start‐stream](https://github.com/Klipar/SManager/wiki/Core-%E2%80%90-Agent-start%E2%80%90stream)
++ [Core ‐ Agent stop‐stream](https://github.com/Klipar/SManager/wiki/Core-%E2%80%90-Agent-stop%E2%80%90stream)
