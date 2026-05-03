@@ -1,4 +1,4 @@
-This handler subscribes the client to a real-time stream of execution updates (`runs`). After joining, the client will continuously receive events about run creation and updates.
+This handler subscribes the client to a real-time stream of execution updates (`runs`). After joining, the client will receive only **new updates and snapshots**, without an initial full history.
 
 ---
 
@@ -29,34 +29,21 @@ This request initializes a subscription to the `execution_stream`.
 
 * Requires an **authenticated connection**
 * Subscribes the client to the `execution_stream` group
-* After successful subscription:
+* Does **not** send previous runs on connect
+* After subscription, the client will receive:
 
-  * Returns a full snapshot of all existing `runs`
-  * Starts pushing real-time updates to the client
+  * Real-time updates for new or updated runs
+  * Periodic or event-based **snapshots** (full or partial state)
 
 ---
 
-## Successful Response (Initial Snapshot)
+## Successful Response
 
 ```json
 {
     "type": "response",
     "id": 1,
     "status": "ok",
-    "data": {
-        "runs": [
-            {
-                "id": 35,
-                "task_id": 2,
-                "core_id": 5,
-                "script": "Install",
-                "output": "[STDOUT] installing....\n",
-                "return_code": 0,
-                "start_time": "2026-05-03T17:13:10.382541",
-                "end_time": "2026-05-03T17:13:12.390261"
-            }
-        ]
-    },
     "code": 200,
     "message": "Joined execution_stream"
 }
@@ -90,9 +77,23 @@ After subscription, the server sends **push messages** with action `execution_st
 }
 ```
 
-### Fields
+---
 
-Each object in `data` represents a `run`:
+## Snapshot vs Update
+
+* **Update event**:
+
+  * Contains changes for specific runs (e.g. new run, output update, completion)
+* **Snapshot event**:
+
+  * Contains a broader state (may include multiple runs)
+  * Can be sent periodically or on internal triggers
+
+⚠️ No initial snapshot is guaranteed immediately after connection.
+
+---
+
+## Run Object Fields
 
 * `id`: run identifier
 * `task_id`: related task ID
@@ -109,17 +110,6 @@ Each object in `data` represents a `run`:
 
   * `null` — still running
   * timestamp — execution finished
-
----
-
-## Update Semantics
-
-* The same `run` can be sent multiple times as it updates:
-
-  * initial state (started)
-  * intermediate output updates
-  * final state (with `end_time` and `return_code`)
-* Clients should treat events as **state updates**, not unique entries
 
 ---
 
@@ -163,10 +153,7 @@ Possible values for `status`:
 ## Notes
 
 * Subscription is tied to `core_id` from the authenticated context
-* On success, the client receives:
-
-  1. Full snapshot (`runs`)
-  2. Continuous real-time updates
+* No historical data is sent on connect
 * Stream messages use `"type": "request"` (server-initiated events)
-* The `id` field in stream events is independent and may not match client request IDs
-* Occasional `"Failed to parse JSON"` messages indicate malformed client input and are unrelated to the stream itself
+* The `id` field in stream events is independent from client request IDs
+* Repeated subscription attempts return an error
