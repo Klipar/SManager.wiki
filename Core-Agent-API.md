@@ -22,3 +22,8 @@ This page consider communication between Core and Agent initialized by Core.
 ## Start / Stop stream
 + [Core ‐ Agent start‐stream](https://github.com/Klipar/SManager/wiki/Core-%E2%80%90-Agent-start%E2%80%90stream)
 + [Core ‐ Agent stop‐stream](https://github.com/Klipar/SManager/wiki/Core-%E2%80%90-Agent-stop%E2%80%90stream)
+
+## Runs
++ [Core ‐ Agent get-runs](https://github.com/Klipar/SManager/wiki/Core-%E2%80%90-Agent-get%E2%80%90runs)
++ [Core ‐ Agent delete-inactive-runs](https://github.com/Klipar/SManager/wiki/Core-%E2%80%90-Agent-delete%E2%80%90inactive%E2%80%90runs)
++ [Core ‐ Agent delete-run](https://github.com/Klipar/SManager/wiki/Core-%E2%80%90-Agent-delete%E2%80%90run)
